@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Turnos Médicos</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🏥 Gestión de Turnos Médicos</h1>
+        <p>Registro y administración de pacientes</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- SECCION 1: REGISTRO DE TURNOS -->
+        <section class="formulario">
+            <h2>Registrar nuevo turno</h2>
+
+            <form id="formTurno">
+
+                <label for="nombre">Nombre y apellido del paciente:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ingrese el nombre del paciente"
+                    required
+                >
+
+                <label for="fecha">Fecha del turno:</label>
+                <input
+                    type="date"
+                    id="fecha"
+                    required
+                >
+
+                <label for="horario">Horario disponible:</label>
+                <select id="horario" required>
+                    <option value="">Seleccione un horario</option>
+                </select>
+
+                <label for="especialidad">Especialidad médica:</label>
+                <select id="especialidad" required>
+                    <option value="">Seleccione una especialidad</option>
+                    <option value="Cardiología">Cardiología</option>
+                    <option value="Clínica Médica">Clínica Médica</option>
+                    <option value="Pediatría">Pediatría</option>
+                    <option value="Dermatología">Dermatología</option>
+                    <option value="Traumatología">Traumatología</option>
+                    <option value="Oftalmología">Oftalmología</option>
+                    <option value="Odontología">Odontología</option>
+                    <option value="Ginecología">Ginecología</option>
+                </select>
+
+                <button type="submit" class="btn-guardar">
+                    Guardar turno
+                </button>
+
+                <p id="mensaje"></p>
+
+            </form>
+
+            <!-- CONFIGURACION DEL CONSULTORIO -->
+            <div class="configuracion">
+                <h3>Horario del consultorio</h3>
+
+                <div class="horarios-config">
+                    <div>
+                        <label for="apertura">Hora de apertura:</label>
+                        <input type="time" id="apertura" value="08:00">
+                    </div>
+
+                    <div>
+                        <label for="cierre">Hora de cierre:</label>
+                        <input type="time" id="cierre" value="12:00">
+                    </div>
+                </div>
+
+                <button type="button" id="btnConfigurar">
+                    Actualizar horarios
+                </button>
+
+                <small>Los turnos se generan cada 30 minutos.</small>
+            </div>
+        </section>
+
+
+        <!-- SECCION 2: PANEL DE TURNOS -->
+        <section class="panel">
+            <h2>Turnos registrados</h2>
+
+            <div class="resumen">
+                <div class="dato">
+                    <span id="totalTurnos">0</span>
+                    <p>Turnos registrados</p>
+                </div>
+            </div>
+
+            <div id="listaTurnos" class="lista-turnos">
+                <p class="vacio">Todavía no hay turnos registrados.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Sistema de Gestión de Turnos Médicos</p>
+    </footer>
+
+    <script src="Script.js"></script>
+</body>
+</html>
